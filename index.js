@@ -57,8 +57,25 @@ const run = async () => {
 
     app.post("/users", async (req, res) => {
       const newUser = req.body;
-      console.log("user to be inserted", newUser)
+      console.log("user to be inserted", newUser);
       const result = await userCollection.insertOne(newUser);
+      res.send(result);
+    });
+
+    app.patch("/users/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = {
+        _id: new ObjectId(id),
+      };
+      const modifiedUser = req.body;
+      const updatedDocument = {
+        $set: {
+          username: modifiedUser.username,
+          email: modifiedUser.email,
+          role: modifiedUser.role,
+        },
+      };
+      const result = await userCollection.updateOne(filter, updatedDocument);
       res.send(result);
     });
 
